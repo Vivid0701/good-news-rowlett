@@ -1,11 +1,42 @@
 ---
 // Plain-text story body: blank lines split paragraphs; a block of lines starting with "- " becomes a list.
+// A paragraph that is only a YouTube, Vimeo or Facebook video link becomes an embedded video.
 const { body = "" } = Astro.props;
 const blocks = String(body).split(/\n{2,}/).map((b) => b.trim()).filter(Boolean);
+
+function videoSrc(text) {
+  if (!/^https?:\/\/\S+$/.test(text)) return null;
+  let u;
+  try { u = new URL(text); } catch { return null; }
+  const host = u.hostname.replace(/^www\.|^m\./, "");
+  if (host === "youtu.be") return `https://www.youtube-nocookie.com/embed/${u.pathname.slice(1)}`;
+  if (host === "youtube.com") {
+    const id = u.searchParams.get("v") || (u.pathname.match(/^\/(?:shorts|embed|live)\/([\w-]+)/) || [])[1];
+    return id ? `https://www.youtube-nocookie.com/embed/${id}` : null;
+  }
+  if (host === "vimeo.com") {
+    const id = (u.pathname.match(/^\/(\d+)/) || [])[1];
+    return id ? `https://player.vimeo.com/video/${id}` : null;
+  }
+  if ((host === "facebook.com" || host === "fb.watch") && /video|watch|reel|fb\.watch/.test(text)) {
+    return `https://www.facebook.com/plugins/video.php?href=${encodeURIComponent(text)}&show_text=false`;
+  }
+  return null;
+}
 ---
 {blocks.map((b) => {
   const lines = b.split("\n");
+  const video = videoSrc(b);
+  if (video) return (
+    <div class="gn-video">
+      <iframe src={video} title="Video" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+    </div>
+  );
   return lines.every((l) => /^[-•]\s/.test(l))
     ? <ul>{lines.map((l) => <li>{l.replace(/^[-•]\s/, "")}</li>)}</ul>
     : <p>{b}</p>;
 })}
+<style>
+  .gn-video{position:relative;aspect-ratio:16/9;margin:1.5em 0;border-radius:12px;overflow:hidden;background:#000}
+  .gn-video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+</style>
