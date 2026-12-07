@@ -4,11 +4,11 @@
 import Bare from "../layouts/Bare.astro";
 const intro = "Thanks for helping us find the good news in Rowlett! Tell us what happened in a few sentences – who, what, and why it matters. A photo is great if you have one. We'll check the details before anything is shared.";
 ---
-<Bare title="Share your good news | Good News Rowlett" description="Tell us about something good happening in Rowlett.">
+<Bare title="Tell us your good news | Good News Rowlett" description="Tell us about something good happening in Rowlett.">
   <div class="wrap">
     <section class="band" style="padding-top:36px">
       <div class="stack" style="gap:18px;max-width:640px;margin:0 auto">
-        <h1 style="font-size:clamp(2rem,5vw,3rem)">Share your good news</h1>
+        <h1 style="font-size:clamp(2rem,5vw,3rem)">Tell us your good news</h1>
         <p class="muted">{intro}</p>
         <form class="f card" name="good-news-tip" method="POST" action="/thank-you" data-netlify="true" netlify-honeypot="website_url" enctype="multipart/form-data">
           <input type="hidden" name="form-name" value="good-news-tip">

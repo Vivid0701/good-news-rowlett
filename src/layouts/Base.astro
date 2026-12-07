@@ -53,7 +53,7 @@ const items = [["/", "Stories", "stories"], ["/about", "About", "about"]];
       <Logo small />
       <nav class="gn-nav" aria-label="Main">
         {items.map(([href, label, key]) => <a href={href} aria-current={nav === key ? "page" : undefined}>{label}</a>)}
-        <a href="/share" class="btn red small">Share good news</a>
+        <a href="/share" class="btn red small">Got a story?</a>
       </nav>
     </div>
   </header>
@@ -67,7 +67,7 @@ const items = [["/", "Stories", "stories"], ["/about", "About", "about"]];
       <div><span class="eyebrow" style="color:inherit;opacity:.7">Read</span>
         <ul><li><a href="/">All stories</a></li><li><a href="/about">About Good News Rowlett</a></li></ul></div>
       <div><span class="eyebrow" style="color:inherit;opacity:.7">Take part</span>
-        <ul><li><a href="/share">Share good news</a></li><li><a href="/about#guidelines">What we publish</a></li></ul></div>
+        <ul><li><a href="/share">Tell us your story</a></li><li><a href="/about#guidelines">What we publish</a></li></ul></div>
       <p class="fine">{DISCLOSURE} © {new Date().getFullYear()} Good News Rowlett · Rowlett, TX</p>
     </div>
   </footer>
