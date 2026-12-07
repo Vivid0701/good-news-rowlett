@@ -1,7 +1,18 @@
 ---
 // Plain-text story body: blank lines split paragraphs; a block of lines starting with "- " becomes a list.
 // A paragraph that is only a YouTube, Vimeo or Facebook video link becomes an embedded video.
+import covers from "../data/covers.json";
 const { body = "" } = Astro.props;
+const inline = covers._inline || {};
+
+function photo(text) {
+  const t = text.trim();
+  if (!/^photo:/i.test(t) && !/^\/?images\//i.test(t)) return null;
+  const m = t.match(/^(?:photo:\s*)?(?:\/?images\/)?([^\s|\/]+\.(?:jpe?g|png|webp|gif|heic))\s*(?:\|\s*(.*))?$/i);
+  if (!m) return null;
+  const key = `/images/${m[1]}`;
+  return { src: inline[key] || key, caption: (m[2] || "").trim() };
+}
 const blocks = String(body).split(/\n{2,}/).map((b) => b.trim()).filter(Boolean);
 
 function videoSrc(text) {
@@ -27,6 +38,13 @@ function videoSrc(text) {
 {blocks.map((b) => {
   const lines = b.split("\n");
   const video = videoSrc(b);
+  const pic = photo(b);
+  if (pic) return (
+    <figure class="gn-photo">
+      <img src={pic.src} alt={pic.caption || ""} loading="lazy">
+      {pic.caption && <figcaption>{pic.caption}</figcaption>}
+    </figure>
+  );
   if (video) return (
     <div class="gn-video">
       <iframe src={video} title="Video" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
@@ -38,5 +56,8 @@ function videoSrc(text) {
 })}
 <style>
   .gn-video{position:relative;aspect-ratio:16/9;margin:1.5em 0;border-radius:12px;overflow:hidden;background:#000}
+  .gn-photo{margin:1.5em 0}
+  .gn-photo img{display:block;width:100%;height:auto;border-radius:12px}
+  .gn-photo figcaption{font-size:.9rem;color:var(--muted);margin-top:8px}
   .gn-video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 </style>

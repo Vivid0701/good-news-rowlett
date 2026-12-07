@@ -83,5 +83,25 @@ for (const g of stories) {
     map[g.id] = { card: `/covers/${g.id}.png`, full: `/covers/${g.id}.png` };
   }
 }
+// Extra photos inside a story's text: a paragraph that is only "photo: name.jpg" (or "/images/name.jpg"),
+// optionally followed by " | caption". Each one is resized for the web.
+const inline = {};
+mkdirSync(join(OUT, "inline"), { recursive: true });
+for (const g of stories) {
+  for (const block of String(g.body || "").split(/\n{2,}/)) {
+    const m = block.trim().match(/^(?:photo:\s*)?(?:\/?images\/)?([^\s|\/]+\.(?:jpe?g|png|webp|gif|heic))\s*(?:\|.*)?$/i);
+    if (!m || (!/^photo:/i.test(block.trim()) && !/^\/?images\//i.test(block.trim()))) continue;
+    const name = m[1], key = `/images/${name}`, src = join(root, "public/images", name);
+    if (inline[key]) continue;
+    if (!existsSync(src)) { console.warn(`[covers] "${g.title}": inline photo ${name} not found`); continue; }
+    try {
+      const out = `inline/${name.replace(/\.[^.]+$/, "")}.jpg`;
+      await sharp(src).rotate().resize({ width: 1400, height: 1400, fit: "inside", withoutEnlargement: true }).jpeg({ quality: 82, mozjpeg: true }).toFile(join(OUT, out));
+      inline[key] = `/covers/${out}`;
+    } catch (e) { console.warn(`[covers] "${g.title}": inline photo ${name}: ${e.message}`); }
+  }
+}
+map._inline = inline;
 writeFileSync(MAP, JSON.stringify(map, null, 2) + "\n");
-console.log(`[covers] ${Object.keys(map).length} stories: ${Object.values(map).filter((m) => m.photo).length} photos, ${Object.values(map).filter((m) => m.card.endsWith(".png") && m.card.startsWith("/covers/")).length} headline cards`);
+const entries = Object.entries(map).filter(([k]) => k !== "_inline").map(([, v]) => v);
+console.log(`[covers] ${entries.length} stories: ${entries.filter((m) => m.photo).length} photos, ${entries.filter((m) => m.card.endsWith(".png") && m.card.startsWith("/covers/")).length} headline cards, ${Object.keys(inline).length} inline photos`);
