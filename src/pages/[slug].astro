@@ -7,7 +7,10 @@ export function getStaticPaths() {
 }
 const { g } = Astro.props;
 const url = new URL(`/${g.id}`, Astro.site).href;
-const more = goodNews.filter((x) => x.id !== g.id).slice(0, 3);
+const i = goodNews.findIndex((x) => x.id === g.id);
+const others = [...goodNews.slice(i + 1), ...goodNews.slice(0, i)];
+const next = others[0];
+const more = others.slice(1, 4);
 const image = g.cover || "/good-news-card.png";
 const jsonLd = {
   "@context": "https://schema.org", "@type": "NewsArticle", headline: g.title, description: g.excerpt,
@@ -19,7 +22,7 @@ const jsonLd = {
 };
 ---
 <Base title={g.title} description={g.excerpt} image={image} jsonLd={jsonLd} ogType="article">
-  <StoryView g={g} url={url} more={more} />
+  <StoryView g={g} url={url} more={more} next={next} />
 </Base>
 <script is:inline>
   (function () {
