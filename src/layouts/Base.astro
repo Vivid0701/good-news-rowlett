@@ -3,7 +3,7 @@ import "../styles/global.css";
 import Logo from "../components/Logo.astro";
 import { SITE_NAME, DISCLOSURE } from "../lib.js";
 
-const { title, description, image = "/good-news-card.png", jsonLd = null, nav = "", noindex = false, ogType = "website" } = Astro.props;
+const { title, description, image = "/images/good-news-share.png", jsonLd = null, nav = "", noindex = false, ogType = "website" } = Astro.props;
 const fullTitle = title ? `${title} | ${SITE_NAME}` : `${SITE_NAME} | Good news from Rowlett, Texas`;
 const canonical = new URL(Astro.url.pathname.replace(/\.html$/, "").replace(/\/index$/, "/") || "/", Astro.site).href;
 const ogImage = new URL(image, Astro.site).href;
