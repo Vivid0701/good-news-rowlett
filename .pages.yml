@@ -41,6 +41,12 @@ content:
         label: Position on the page
         type: number
         description: Optional. 1 puts this story at the top of the home page, 2 second, and so on. Leave blank to sort by date.
+      - name: series
+        label: Series tag
+        type: select
+        options:
+          values: ["", "Rowlett Difference Maker"]
+        description: Shows a red tag on the story. Use for people who make a difference.
       - name: date
         label: Date
         type: date

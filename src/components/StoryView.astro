@@ -8,6 +8,7 @@ const { g, url, more = [], next = null, preview = false } = Astro.props;
 <div class="wrap">
   {preview && <div class="preview-bar"><strong>{g.draft ? "Draft preview – not live yet." : "Preview – this story is live."}</strong> {g.draft && "Turn on “Publish on the site” in Pages CMS to put it on the site."} <a href={Astro.props.previewHome}>All previews</a></div>}
   <article class="prose gn-story">
+    {g.series && <span class="series">{g.series}</span>}
     <span class="eyebrow">{fmtDate(g.createdAt)}{g.author && ` · ${g.author}`}</span>
     <h1>{g.title}</h1>
     <p class="gn-dek">{g.excerpt}</p>
@@ -45,5 +46,6 @@ const { g, url, more = [], next = null, preview = false } = Astro.props;
   .read-next img{width:120px;height:63px;object-fit:cover;border-radius:8px;flex:none}
   .read-next strong{display:block;font-size:1.05rem;line-height:1.3;margin-top:2px}
   .read-next .eyebrow{color:var(--red)}
+  .series{align-self:flex-start;width:fit-content;display:inline-block;background:#ED1C24;color:#fff;font-weight:800;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;padding:5px 10px;border-radius:6px;margin-bottom:4px}
   .read-next strong{color:var(--ink)}
 </style>

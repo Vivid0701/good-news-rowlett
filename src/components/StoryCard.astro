@@ -3,8 +3,12 @@ import { fmtDate } from "../lib.js";
 const { g } = Astro.props;
 ---
 <a class="gn-card" href={`/${g.id}`}>
-  {g.cover && <img src={g.cover} alt={g.coverAlt || ""} width="600" height="315" loading="lazy">}
+  <div class="pic">{g.cover && <img src={g.cover} alt={g.coverAlt || ""} width="600" height="315" loading="lazy">}{g.series && <span class="badge">{g.series}</span>}</div>
   <span class="eyebrow">{fmtDate(g.createdAt)}</span>
   <h3>{g.title}</h3>
   <p class="note">{g.excerpt}</p>
 </a>
+<style>
+  .pic{position:relative}
+  .badge{position:absolute;left:10px;bottom:10px;background:#ED1C24;color:#fff;font-weight:800;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;padding:5px 9px;border-radius:6px}
+</style>
