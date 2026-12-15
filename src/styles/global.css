@@ -112,3 +112,7 @@ footer.site .gn-logo.small{--gn-ink:#fff}
 @media (max-width:640px){.gn-nav a:not(.btn){padding:6px 8px;font-size:.88rem}.gn-strip .wrap{justify-content:center;gap:8px}.gn-nav .hide-sm{display:none}.gn-strip .gn-nav a.btn{margin-left:4px}}
 
 .post-hero{width:100%;max-height:440px;object-fit:cover;border-radius:12px;display:block}
+
+.gn-follow{margin:10px 0 0;font-weight:700}
+.gn-follow a{color:var(--red);text-decoration:none}
+.gn-follow a:hover{text-decoration:underline}
