@@ -13,6 +13,14 @@ function photo(text) {
   const key = `/images/${m[1]}`;
   return { src: inline[key] || key, caption: (m[2] || "").trim() };
 }
+// A one-line paragraph that is short and has no ending punctuation (or starts with "## ") becomes a section heading.
+function heading(text) {
+  const t = text.trim();
+  if (/^##\s+/.test(t)) return t.replace(/^##\s+/, "");
+  if (t.includes("\n") || t.length > 60 || /^https?:/.test(t) || /^[-•]\s/.test(t)) return null;
+  if (/[.!?:,;…]["”’)]*$/.test(t)) return null;
+  return t;
+}
 const blocks = String(body).split(/\n{2,}/).map((b) => b.trim()).filter(Boolean);
 
 function videoSrc(text) {
@@ -35,10 +43,12 @@ function videoSrc(text) {
   return null;
 }
 ---
-{blocks.map((b) => {
+{blocks.map((b, i) => {
   const lines = b.split("\n");
   const video = videoSrc(b);
   const pic = photo(b);
+  const head = !pic && !video && i < blocks.length - 1 ? heading(b) : null;
+  if (head) return <h2 class="gn-sub">{head}</h2>;
   if (pic) return (
     <figure class="gn-photo">
       <img src={pic.src} alt={pic.caption || ""} loading="lazy">
@@ -55,6 +65,7 @@ function videoSrc(text) {
     : <p>{b}</p>;
 })}
 <style>
+  .gn-sub{font-size:1.25rem;font-weight:800;line-height:1.25;margin:1.6em 0 .4em}
   .gn-video{position:relative;aspect-ratio:16/9;margin:1.5em 0;border-radius:12px;overflow:hidden;background:#000}
   .gn-photo{margin:1.5em 0}
   .gn-photo img{display:block;width:100%;height:auto;border-radius:12px}
