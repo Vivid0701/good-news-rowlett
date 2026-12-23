@@ -2,6 +2,7 @@
 import Base from "../layouts/Base.astro";
 import Logo from "../components/Logo.astro";
 import StoryCard from "../components/StoryCard.astro";
+import Newsletter from "../components/Newsletter.astro";
 import { goodNews, fmtDate, DISCLOSURE } from "../lib.js";
 const [lead, ...rest] = goodNews;
 // Tells search engines what Good News Rowlett is and where it covers.
@@ -32,6 +33,7 @@ const jsonLd = [
           <span class="gn-more">Read the story →</span>
         </div>
       </a>
+      <Newsletter />
       {rest.length > 0 && <div class="gn-grid">{rest.map((g) => <StoryCard g={g} />)}</div>}
     </> : <p class="muted">The first stories are on their way.</p>}
     <p class="note" style="margin-top:28px">{DISCLOSURE}</p>

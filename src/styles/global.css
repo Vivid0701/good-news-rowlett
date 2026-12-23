@@ -116,3 +116,21 @@ footer.site .gn-logo.small{--gn-ink:#fff}
 .gn-follow{margin:10px 0 0;font-weight:700}
 .gn-follow a{color:var(--red);text-decoration:none}
 .gn-follow a:hover{text-decoration:underline}
+
+/* Newsletter signup */
+.sr{display:block}
+.gn-news{background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--red);border-radius:10px;padding:22px;margin:28px 0;display:grid;gap:14px}
+.gn-news.dark{background:var(--black);color:#fff;border-color:var(--black);border-top-color:var(--red)}
+.gn-news h2{margin:0;font:800 1.35rem/1.2 var(--display, var(--body))}
+.gn-news p{margin:6px 0 0}
+.gn-news.dark .gn-news-text p{color:#D9D9D9}
+.gn-news-form{display:grid;grid-template-columns:1fr 1.6fr auto;gap:10px;align-items:center;position:relative}
+.gn-news-form label{font-size:0;margin:0}
+.gn-news-form input{font:400 1rem var(--body);color:#141414;background:#fff;border:1px solid #CFCFCF;border-radius:8px;padding:11px 12px;width:100%;min-width:0;box-sizing:border-box}
+.gn-news-form .btn{justify-content:center;white-space:nowrap}
+.gn-news-msg{grid-column:1/-1;margin:0;font-size:.9rem;min-height:0}
+.gn-news-msg:empty{display:none}
+.gn-news-msg.err{color:var(--red)}
+.gn-news.dark .gn-news-msg.err{color:#FF6A6F}
+.gn-news-done{grid-column:1/-1;margin:0;font-weight:700}
+@media (max-width:640px){.gn-news-form{grid-template-columns:1fr}}

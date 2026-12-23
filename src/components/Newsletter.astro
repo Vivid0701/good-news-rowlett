@@ -1,0 +1,48 @@
+---
+// Email newsletter signup – posts straight to Mailchimp (Good News Rowlett audience).
+// Uses Mailchimp's post-json endpoint so the reader stays on the page; falls back to a normal post if scripts are off.
+const { dark = false } = Astro.props;
+const action = "https://goodnewsrowlett.us15.list-manage.com/subscribe/post?u=6675e2ad7a39ec1409015d339&id=b26e8132a4&f_id=0096c2e1f0";
+---
+<div class:list={["gn-news", { dark }]}>
+  <div class="gn-news-text">
+    <h2>Get the good news in your inbox</h2>
+    <p>Rowlett's best stories, every Saturday morning. No spam, no politics – unsubscribe any time.</p>
+  </div>
+  <form class="gn-news-form" action={action} method="post" target="_blank" data-mc>
+    <label class="sr">First name<input name="FNAME" placeholder="First name" autocomplete="given-name"></label>
+    <label class="sr">Email<input name="EMAIL" type="email" placeholder="Email address" autocomplete="email" required></label>
+    <div aria-hidden="true" style="position:absolute;left:-5000px"><input type="text" name="b_6675e2ad7a39ec1409015d339_b26e8132a4" tabindex="-1" value=""></div>
+    <button class="btn red" type="submit">Sign me up</button>
+    <p class="gn-news-msg" role="status" aria-live="polite"></p>
+  </form>
+</div>
+<script is:inline>
+(() => {
+  document.querySelectorAll("form[data-mc]:not([data-ready])").forEach((f) => {
+    f.dataset.ready = "1";
+    f.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const msg = f.querySelector(".gn-news-msg"), btn = f.querySelector("button");
+      const cb = "mc" + Date.now();
+      const qs = new URLSearchParams(new FormData(f)).toString();
+      const s = document.createElement("script");
+      btn.disabled = true; msg.textContent = "Signing you up…"; msg.className = "gn-news-msg";
+      window[cb] = (r) => {
+        delete window[cb]; s.remove(); btn.disabled = false;
+        if (r.result === "success") {
+          f.innerHTML = '<p class="gn-news-done">You\u2019re in! Check your email for a welcome note. The good news arrives Saturday mornings.</p>';
+          if (window.gtag) gtag("event", "newsletter_signup");
+        } else {
+          const t = (r.msg || "").replace(/<[^>]*>/g, "").replace(/^\d+ - /, "");
+          msg.textContent = /already subscribed/i.test(t) ? "You\u2019re already on the list \u2013 thank you!" : (t || "Something went wrong. Please try again.");
+          msg.className = "gn-news-msg err";
+        }
+      };
+      s.src = f.action.replace("/post?", "/post-json?") + "&" + qs + "&c=" + cb;
+      s.onerror = () => { btn.disabled = false; f.removeAttribute("data-mc"); HTMLFormElement.prototype.submit.call(f); };
+      document.body.appendChild(s);
+    });
+  });
+})();
+</script>

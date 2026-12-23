@@ -1,4 +1,5 @@
 ---
+import Newsletter from "./Newsletter.astro";
 // The body of a story page. Used by the live story pages and by the private draft previews.
 import StoryBody from "./StoryBody.astro";
 import StoryCard from "./StoryCard.astro";
@@ -27,6 +28,8 @@ const { g, url, more = [], next = null, preview = false } = Astro.props;
       <button class="btn ghost small" type="button" data-share="copy">Copy link</button>
       <button class="btn ghost small" type="button" data-share="native" hidden>Share…</button>
     </div>}
+
+    {!preview && <Newsletter />}
 
     {!preview && <p class="gn-follow"><a href="https://www.facebook.com/goodnewsrowlett" target="_blank" rel="noopener">Follow Good News Rowlett on Facebook →</a></p>}
 
