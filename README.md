@@ -8,6 +8,7 @@ The stand-alone Good News Rowlett site for goodnewsrowlett.com. It runs as its o
 - `/share` – readers send in good news (Netlify form "good-news-tip", photo upload allowed)
 - `/subscribe` – email sign-up (Netlify form "good-news-email")
 - `/about` – what Good News Rowlett is, and what it publishes
+- `/rss.xml` – RSS feed of published stories with full text and photos, for Nextdoor and other news readers
 
 Old Shop Rowlett First links (`/good-news/...`) redirect here automatically.
 

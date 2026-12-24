@@ -17,6 +17,7 @@ const items = [["/", "Stories", "stories"], ["/about", "About", "about"]];
   <title>{fullTitle}</title>
   <meta name="description" content={description}>
   <link rel="canonical" href={canonical}>
+  <link rel="alternate" type="application/rss+xml" title={SITE_NAME} href="/rss.xml">
   {noindex && <meta name="robots" content="noindex, nofollow">}
   <meta property="og:site_name" content={SITE_NAME}>
   <meta property="og:title" content={title || SITE_NAME}>

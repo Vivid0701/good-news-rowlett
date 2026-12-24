@@ -1,68 +1,25 @@
 ---
 // Plain-text story body: blank lines split paragraphs; a block of lines starting with "- " becomes a list.
 // A paragraph that is only a YouTube, Vimeo or Facebook video link becomes an embedded video.
-import covers from "../data/covers.json";
+import { storyBlocks } from "../story-blocks.js";
 const { body = "" } = Astro.props;
-const inline = covers._inline || {};
-
-function photo(text) {
-  const t = text.trim();
-  if (!/^photo:/i.test(t) && !/^\/?images\//i.test(t)) return null;
-  const m = t.match(/^(?:photo:\s*)?(?:\/?images\/)?([^\s|\/]+\.(?:jpe?g|png|webp|gif|heic))\s*(?:\|\s*(.*))?$/i);
-  if (!m) return null;
-  const key = `/images/${m[1]}`;
-  return { src: inline[key] || key, caption: (m[2] || "").trim() };
-}
-// A one-line paragraph that is short and has no ending punctuation (or starts with "## ") becomes a section heading.
-function heading(text) {
-  const t = text.trim();
-  if (/^##\s+/.test(t)) return t.replace(/^##\s+/, "");
-  if (t.includes("\n") || t.length > 60 || /^https?:/.test(t) || /^[-•]\s/.test(t)) return null;
-  if (/[.!?:,;…]["”’)]*$/.test(t)) return null;
-  return t;
-}
-const blocks = String(body).split(/\n{2,}/).map((b) => b.trim()).filter(Boolean);
-
-function videoSrc(text) {
-  if (!/^https?:\/\/\S+$/.test(text)) return null;
-  let u;
-  try { u = new URL(text); } catch { return null; }
-  const host = u.hostname.replace(/^www\.|^m\./, "");
-  if (host === "youtu.be") return `https://www.youtube-nocookie.com/embed/${u.pathname.slice(1)}`;
-  if (host === "youtube.com") {
-    const id = u.searchParams.get("v") || (u.pathname.match(/^\/(?:shorts|embed|live)\/([\w-]+)/) || [])[1];
-    return id ? `https://www.youtube-nocookie.com/embed/${id}` : null;
-  }
-  if (host === "vimeo.com") {
-    const id = (u.pathname.match(/^\/(\d+)/) || [])[1];
-    return id ? `https://player.vimeo.com/video/${id}` : null;
-  }
-  if ((host === "facebook.com" || host === "fb.watch") && /video|watch|reel|fb\.watch/.test(text)) {
-    return `https://www.facebook.com/plugins/video.php?href=${encodeURIComponent(text)}&show_text=false`;
-  }
-  return null;
-}
 ---
-{blocks.map((b, i) => {
-  const lines = b.split("\n");
-  const video = videoSrc(b);
-  const pic = photo(b);
-  const head = !pic && !video && i < blocks.length - 1 ? heading(b) : null;
-  if (head) return <h2 class="gn-sub">{head}</h2>;
-  if (pic) return (
+{storyBlocks(body).map((b) => {
+  if (b.type === "heading") return <h2 class="gn-sub">{b.text}</h2>;
+  if (b.type === "photo") return (
     <figure class="gn-photo">
-      <img src={pic.src} alt={pic.caption || ""} loading="lazy">
-      {pic.caption && <figcaption>{pic.caption}</figcaption>}
+      <img src={b.src} alt={b.caption || ""} loading="lazy">
+      {b.caption && <figcaption>{b.caption}</figcaption>}
     </figure>
   );
-  if (video) return (
+  if (b.type === "video") return (
     <div class="gn-video">
-      <iframe src={video} title="Video" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+      <iframe src={b.src} title="Video" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
     </div>
   );
-  return lines.every((l) => /^[-•]\s/.test(l))
-    ? <ul>{lines.map((l) => <li>{l.replace(/^[-•]\s/, "")}</li>)}</ul>
-    : <p>{b}</p>;
+  return b.type === "list"
+    ? <ul>{b.items.map((l) => <li>{l}</li>)}</ul>
+    : <p>{b.text}</p>;
 })}
 <style>
   .gn-sub{font-size:1.25rem;font-weight:800;line-height:1.25;margin:1.6em 0 .4em;break-after:avoid;page-break-after:avoid}
