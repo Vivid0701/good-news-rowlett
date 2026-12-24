@@ -1,16 +1,16 @@
 ---
 // Email newsletter signup – posts straight to Mailchimp (Good News Rowlett audience).
 // Uses Mailchimp's post-json endpoint so the reader stays on the page; falls back to a normal post if scripts are off.
-const { dark = false } = Astro.props;
+// story: warmer wording for readers who have just finished a story.
+const { dark = false, story = false } = Astro.props;
 const action = "https://goodnewsrowlett.us15.list-manage.com/subscribe/post?u=6675e2ad7a39ec1409015d339&id=b26e8132a4&f_id=0096c2e1f0";
 ---
 <div class:list={["gn-news", { dark }]}>
   <div class="gn-news-text">
-    <h2>Get the good news in your inbox</h2>
+    <h2>{story ? "Like this story? Get one good-news email a week." : "Get the good news in your inbox"}</h2>
     <p>Rowlett's best stories, every Saturday morning. No spam, no politics – unsubscribe any time.</p>
   </div>
   <form class="gn-news-form" action={action} method="post" target="_blank" data-mc>
-    <label class="sr">First name<input name="FNAME" placeholder="First name" autocomplete="given-name"></label>
     <label class="sr">Email<input name="EMAIL" type="email" placeholder="Email address" autocomplete="email" required></label>
     <div aria-hidden="true" style="position:absolute;left:-5000px"><input type="text" name="b_6675e2ad7a39ec1409015d339_b26e8132a4" tabindex="-1" value=""></div>
     <button class="btn red" type="submit">Sign me up</button>
