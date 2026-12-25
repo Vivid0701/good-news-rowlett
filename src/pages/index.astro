@@ -15,9 +15,10 @@ const jsonLd = [
     publishingPrinciples: new URL("/about", Astro.site).href },
 ];
 ---
-<Base title="" description="Real stories from the neighbors, businesses and moments that make Rowlett, Texas home. Good news worth sharing." nav="stories" jsonLd={jsonLd}>
+<Base title="" fullTitleOverride="Rowlett, Texas Community News & Stories | Good News Rowlett" description="Real stories from the neighbors, businesses and moments that make Rowlett, Texas home. Good news worth sharing." nav="stories" jsonLd={jsonLd}>
   <section class="gn-hero"><div class="wrap">
     <Logo />
+    <h1 class="gn-h1">Good news and community stories from Rowlett, Texas</h1>
     <p class="gn-intro">Real stories from the neighbors, businesses and moments that make Rowlett home. No politics, no arguments – just the good stuff, ready to share.</p>
     <div class="gn-actions"><a class="btn red" href="/share">Tell us your story</a></div>
   </div></section>
