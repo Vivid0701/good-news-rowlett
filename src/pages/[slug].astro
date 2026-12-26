@@ -21,7 +21,7 @@ const jsonLd = {
   mainEntityOfPage: url,
 };
 ---
-<Base title={g.title} description={g.excerpt} image={image} jsonLd={jsonLd} ogType="article">
+<Base title={g.title} fullTitleOverride={g.searchTitle} description={g.excerpt} image={image} jsonLd={jsonLd} ogType="article">
   <StoryView g={g} url={url} more={more} next={next} />
 </Base>
 <script is:inline>

@@ -32,6 +32,10 @@ content:
         label: Headline
         type: string
         required: true
+      - name: searchTitle
+        label: Google title
+        type: string
+        description: Optional. A shorter title for Google results and the browser tab, 60 characters or less. Include the name and "Rowlett". The headline on the page stays the same. Leave blank to use the headline.
       - name: publish
         label: Publish on the site
         type: boolean

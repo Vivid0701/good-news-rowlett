@@ -15,6 +15,7 @@ Old Shop Rowlett First links (`/good-news/...`) redirect here automatically.
 ## Adding a story
 Stories are edited at **app.pagescms.org** (Pages CMS). Open the good-news-rowlett repository, then **Stories**.
 - **Publish on the site** – off while writing; turn it on to put the story live.
+- **Google title** – optional shorter title for Google results; the headline on the page doesn't change.
 - **Web address** – leave blank and it's made from the headline.
 - Saving publishes the change within a couple of minutes.
 
